@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🌿 Green AI Smart Irrigation</title>
+    <style>
+        body { font-family: Arial; background-color: #e8f5e9; text-align: center; margin-top: 50px; }
+        h1 { color: #2e7d32; }
+        input { margin: 8px; padding: 5px; width: 180px; }
+        button { background-color: #43a047; color: white; padding: 8px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #2e7d32; }
+        #result { margin-top: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h1>🌱 Green AI Smart Irrigation System</h1>
+    <p>Enter Sensor Values:</p>
+
+    <input type="number" id="soil" placeholder="Soil Moisture (%)"><br>
+    <input type="number" id="temp" placeholder="Temperature (°C)"><br>
+    <input type="number" id="rain" placeholder="Rainfall (mm)"><br>
+    <button onclick="predictPump()">Predict Pump Status</button>
+
+    <div id="result"></div>
+
+    <script>
+        async function predictPump() {
+            const soil = document.getElementById('soil').value;
+            const temp = document.getElementById('temp').value;
+            const rain = document.getElementById('rain').value;
+
+            const response = await fetch('/predict', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({soil, temp, rain})
+            });
+
+            const data = await response.json();
+            document.getElementById('result').innerHTML = <b>${data.message}</b>;
+        }
+    </script>
+</body>
+</html>
